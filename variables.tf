@@ -47,14 +47,6 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.kusto_cluster_principal_assignments : (
-        length(v.name) <= 260
-      )
-    ])
-    error_message = "[from validate.ClusterPrincipalAssignmentName: invalid when len(value) > 260]"
-  }
-  validation {
-    condition = alltrue([
-      for k, v in var.kusto_cluster_principal_assignments : (
         length(v.tenant_id) > 0
       )
     ])
@@ -68,6 +60,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
