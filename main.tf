@@ -8,5 +8,14 @@ resource "azurerm_kusto_cluster_principal_assignment" "kusto_cluster_principal_a
   resource_group_name = each.value.resource_group_name
   role                = each.value.role
   tenant_id           = each.value.tenant_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
